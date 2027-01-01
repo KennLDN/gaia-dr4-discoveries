@@ -274,7 +274,7 @@ ax3.scatter(pairs[e2m,1], pairs[e2m,2], s=12, c="#f78166", alpha=0.7, label="Ecl
 ax3.scatter(pairs[e3m,1], pairs[e3m,2], s=12, c="#3fb950", alpha=0.7, label="Eclipse #3 (2024)")
 xl = np.linspace(0, 2.8, 50)
 ax3.plot(xl, 0.42*xl, "--", c="#8b949e", lw=1.4, label="ISM Rv=3.1 (+0.42)")
-ax3.plot(xl, 0.086*xl+0.05, "-", c="#ffa657", lw=2.0, label="Measured (+0.086: Large Grains)")
+ax3.plot(xl, 0.164*xl, "-", c="#ffa657", lw=2.0, label="Zero-Intercept Fit (+0.16: Large Grains)")
 ax3.set_xlabel("Eclipse Depth Δr (mag)"); ax3.set_ylabel("Reddening Δ(g − r) (mag)")
 ax3.set_title("Dust Grain-Growth Reddening Track")
 ax3.set_xlim(0, 2.8); ax3.set_ylim(-0.25, 1.25); ax3.grid(True, alpha=0.4); ax3.legend(fontsize=7.4, loc="upper left")

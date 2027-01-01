@@ -31,7 +31,7 @@ Machine-readable catalogs ready for TOPCAT / Aladin / Python: [`targets_summary.
 
 ![Crown Jewel 2067758820083073280](figures/fig1_crown_jewel_2067758820083073280.png)
 
-- **Three consecutive deep optical eclipses** (Gaia DR4 2017–18 `+1.07 mag`; ZTF 2020–21 `+2.52 mag`; ZTF 2024–25 **`+3.17 mag` / 94% blocked**) with `Δ(g−r)/Δr = +0.086` (shallower than ISM `+0.42`, demonstrating micron-sized dust grain growth).
+- **Three consecutive deep optical eclipses** (Gaia DR4 2017–18 `+1.07 mag`; ZTF 2020–21 `+2.52 mag`; ZTF 2024–25 **`+3.17 mag` / 94% blocked**) with zero-intercept reddening `Δ(g−r)/Δr = +0.16` (`N = 206` nightly pairs; free-intercept slope `+0.09` with scattered-light flattening at `Δr > 2.5`—well below diffuse ISM `+0.42`, demonstrating micron-sized dust grain growth).
 - **Four consecutive anti-correlated NEOWISE-R mid-IR surges (`411` exposures, 2014–2024):** Every single time the optical star fades by 1–3 magnitudes, `W1 (3.4 μm)` and `W2 (4.6 μm)` **brighten by +0.5 to +1.0 mag (up to 2.5× brighter in thermal dust emission!)**—directly tracing periastron dust-wall puff-up / hot dust heating (`~1000 K`) synchronized across Cycles 0, 1, 2, and 3!
 - **39σ strictly out-of-eclipse astrometric orbit** (`N = 73`, `χ²: 1703 → 170`, `P = 1171–1212 d`, `e = 0.30–0.32`, `a₀ = 1.21–1.27 AU`): All eclipses land right at **periastron (`φ = 0.018`) and conjunction (`u = 86.4°`)**.
 - **Periastron 10× hard X-ray flare (`L_X = 1.03 × 10³² erg/s`, 72% > 4.5 keV):** Caught serendipitously by XMM-Newton (`obs 0656580701`, `2014-06-25`, in the field of Cygnus X-3) right on top of Cycle 0 periastron (`Δt = 4 d` from the OOE orbit prediction!), backed by a `0.09″` Chandra CSC 2.1 detection (`86%` hard 2–7 keV).
