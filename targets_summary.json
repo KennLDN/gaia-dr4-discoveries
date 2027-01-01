@@ -94,7 +94,8 @@
       "A2_gaia_g": 0.0943,
       "A2_ztf_r": 0.1130,
       "dMin_mag": 0.0455,
-      "lx_flare_erg_s": 3.77e31,
+      "lx_stacked_erg_s": 1.68e31,
+      "xmm_variability_note": "suggestive ~2-sigma high state (var_flag=false)",
       "literature_hits": 0
     },
     {
@@ -129,14 +130,14 @@
     },
     {
       "rank": 7,
-      "type": "catalog_false_positive_refutation",
+      "type": "non_unique_catalog_alias",
       "gaia_dr4_source_id": 1435385118365916672,
       "ra_deg": 268.14134,
       "dec_deg": 60.62189,
       "g_mag": 15.143,
       "distance_pc": 937,
-      "official_dr4_alias": {"period_d": 91.03, "m2_msun": 2.64, "chi2": 60.6},
-      "true_long_period_solution": {"period_d": 2572, "m2_msun": 0.22, "chi2": 58.1}
+      "official_dr4_solution": {"period_d": 91.03, "m2_msun": 2.64, "chi2": 60.6},
+      "competing_long_period_family": {"period_range_d": "2000-3500", "best_period_d": 2572, "m2_msun": 0.22, "chi2": 58.1}
     }
   ]
 }

@@ -199,8 +199,8 @@ base_G = np.percentile(gphot["G"][:,2], 25)
 base_zr = np.percentile(zr[:,1], 25)
 base_zg = np.percentile(zg[:,1], 25)
 ax1.scatter(gphot["G"][:,1], gphot["G"][:,2] - base_G, s=18, c="#58a6ff", label="Gaia DR4 G", zorder=4)
-ax1.scatter(zr[:,0], zr[:,1] - base_zr, s=7, c="#f78166", alpha=0.75, label="Palomar ZTF r (2,103 nights)", zorder=3)
-ax1.scatter(zg[:,0], zg[:,1] - base_zg, s=6, c="#3fb950", alpha=0.55, label="Palomar ZTF g (1,453 nights)", zorder=2)
+ax1.scatter(zr[:,0], zr[:,1] - base_zr, s=7, c="#f78166", alpha=0.75, label="Palomar ZTF r (2,103 epochs)", zorder=3)
+ax1.scatter(zg[:,0], zg[:,1] - base_zg, s=6, c="#3fb950", alpha=0.55, label="Palomar ZTF g (1,453 epochs)", zorder=2)
 
 ax1.axvline(56833.2, color="#d2a8ff", lw=2.0, ls="--", zorder=5)
 ax1.text(56833.2 + 45, 0.85, "XMM 10× Hard X-Ray Flare\n2014-06-25 (Lx = 1.03×10³² erg/s)\n72% > 4.5 keV · Right at Periastron!", color="#d2a8ff", fontsize=8.4, fontweight="bold", va="top")
@@ -337,13 +337,13 @@ for r in rows_4077:
     is_flare = ftot > 9e-14
     lbl = None
     if is_flare and not f_labeled:
-        lbl = "Flare obs 0679980701/0801 (Lx=3.2–3.8×10³¹)"; f_labeled = True
+        lbl = "High-state obs 0679980701/0801 (~2σ above quiescent)"; f_labeled = True
     elif not is_flare and not q_labeled:
-        lbl = "Quiescent obs (×3, Lx≈1.5×10³¹)"; q_labeled = True
+        lbl = "Quiescent obs (×3, F≈4.5–5.2×10⁻¹⁴)"; q_labeled = True
     ax.plot(range(5), vals, "o-", lw=2.3 if is_flare else 1.4, c="#ff7b72" if is_flare else "#58a6ff", alpha=0.95 if is_flare else 0.65, label=lbl)
 ax.set_xticks(range(5)); ax.set_xticklabels(e_labels)
 ax.set_xlabel("XMM-Newton Energy Band (keV)"); ax.set_ylabel("Flux (10⁻¹⁴ erg s⁻¹ cm⁻²)")
-ax.set_title("5XMM J182856.8−233843: 2.6× Ultra-Hard Flare (>60% > 4.5 keV!)")
+ax.set_title("5XMM J182856.8−233843: XMM 5-Band Fluxes (ML=329, var_flag=F)")
 ax.grid(True, alpha=0.4); ax.legend(fontsize=7.8, loc="upper left")
 
 ax = axes[1, 0]
@@ -371,8 +371,46 @@ plt.tight_layout()
 fig.savefig(OUT / "fig4_ellipsoidal_xray_4077_4066.png", bbox_inches="tight")
 plt.close(fig)
 
+# =====================================================================
+# FIG 6: NON-UNIQUE OFFICIAL GAIA DR4 MASS-GAP BH ALIAS (1435385118365916672)
+# =====================================================================
+print("Rendering updated Fig 6 (epochs label + non-unique verdict)...")
+t_d, al_d, err_d, sp_d, cp_d, pf_d = load_astro(1435385118365916672)
+ztf_d = load_ztf("ztf_1435385118365916672.csv", "zr")
+P_sc_d = np.concatenate([np.linspace(75, 110, 35), np.geomspace(112, 3400, 115)])
+c2_d = [best_orb_at_P(t_d, al_d, err_d, sp_d, cp_d, pf_d, P, e_grid=(0.0, 0.25, 0.5, 0.72))["chi2"] for P in P_sc_d]
+orb_91 = refine_orb(t_d, al_d, err_d, sp_d, cp_d, pf_d, best_orb_at_P(t_d, al_d, err_d, sp_d, cp_d, pf_d, 91.03))
+orb_2500 = refine_orb(t_d, al_d, err_d, sp_d, cp_d, pf_d, best_orb_at_P(t_d, al_d, err_d, sp_d, cp_d, pf_d, 2500.0))
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.5, 5.0), dpi=140)
+ax1.semilogx(P_sc_d, c2_d, "-", c="#58a6ff", lw=1.8)
+ax1.scatter([orb_91["P"]], [orb_91["chi2"]], s=90, c="#ff7b72", zorder=6, label=f"Official DR4: P={orb_91['P']:.1f}d, M₂=2.64 M☉ (χ²={orb_91['chi2']:.1f})")
+ax1.scatter([orb_2500["P"]], [orb_2500["chi2"]], s=95, c="#3fb950", marker="*", zorder=6, label=f"Long-P M-Dwarf: P={orb_2500['P']:.0f}d, M₂=0.22 M☉ (χ²={orb_2500['chi2']:.1f})")
+ax1.set_xlabel("Trial Orbital Period P (days)")
+ax1.set_ylabel("Best-Fit Eccentric Astrometric χ²")
+ax1.set_title("NON-UNIQUE Official Gaia DR4 \"Mass-Gap BH\": 1435385118365916672")
+ax1.text(0.04, 0.70, "North Ecliptic Pole\nScan-Precession Alias!\nP ≈ 2000–3500 d M-dwarf\nfits equally well (Δχ² ≈ 2.5)", transform=ax1.transAxes, fontsize=8.5, color="#ff7b72", fontweight="bold")
+ax1.grid(True, which="both", alpha=0.35); ax1.legend(fontsize=7.8, loc="lower left")
+
+ax2.scatter(ztf_d[:,0], ztf_d[:,1] - np.median(ztf_d[:,1]), s=4, c="#8b949e", alpha=0.45, label=f"Palomar ZTF r ({len(ztf_d)} epochs, flat)")
+ax2.axhline(0, color="#3fb950", lw=1.3, ls="--")
+ax2.set_ylim(0.18, -0.18)
+ax2.set_xlabel("MJD"); ax2.set_ylabel("ZTF r − median (mag)")
+ax2.set_title("ZTF Photometry + Astrometric Alias Verdict")
+ax2.text(0.04, 0.08,
+         f"Official DR4: P=91.03d, a₀={orb_91['a0']:.3f} mas, χ²={orb_91['chi2']:.1f}\n"
+         f"Long-P Fit:  P={orb_2500['P']:.0f}d, a₀={orb_2500['a0']:.3f} mas, χ²={orb_2500['chi2']:.1f}\n"
+         f"Verdict: 91 d Mass-Gap BH Solution Is Not Unique",
+         transform=ax2.transAxes, fontsize=8.3, color="#ffa657", fontweight="bold",
+         bbox=dict(facecolor="#0d1117", edgecolor="#30363d", alpha=0.9))
+ax2.grid(True, alpha=0.4); ax2.legend(fontsize=8.2, loc="upper right")
+
+fig.savefig(OUT / "fig6_debunked_alias_1435385118365916672.png", bbox_inches="tight")
+plt.close(fig)
+
 if Path("/content/repo_data.tar.gz").exists():
     with tarfile.open("updated_figs.tar.gz", "w:gz") as tf:
         tf.add("figures/fig1_crown_jewel_2067758820083073280.png")
         tf.add("figures/fig4_ellipsoidal_xray_4077_4066.png")
-print("UPDATED FIG 1 & FIG 4 SUCCESSFULLY!")
+        tf.add("figures/fig6_debunked_alias_1435385118365916672.png")
+print("UPDATED FIG 1, FIG 4 & FIG 6 SUCCESSFULLY!")
