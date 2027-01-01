@@ -211,7 +211,7 @@ print("=== 1. LEAD RESULT: Gaia21cet / Gaia DR4 2067758820083073280 ===")
 nss_rows = list(csv.DictReader(open(GAIA / "nss_rows.csv", newline="")))
 nss1 = next(r for r in nss_rows if r["source_id"] == "2067758820083073280")
 P_nss = float(nss1["period"])
-Tp_nss_mjd = 57936.875 + float(nss1["t_periastron"])  # J2017.5 + t_periastron
+Tp_nss_mjd = 57936.375 + float(nss1["t_periastron"])  # J2017.5 (MJD 57936.375) + t_periastron
 print(
     f"  Official DR4 NSS Orbital: P={P_nss:.1f}+/-{float(nss1['period_error']):.1f} d, "
     f"e={float(nss1['eccentricity']):.3f}+/-{float(nss1['eccentricity_error']):.3f}, "
@@ -292,10 +292,15 @@ print(f"  NEOWISE-R: {len(nw['exposures'])} exposures in {len(nw['visits'])} vis
 xr = json.loads((DATA / "xray_2067758820083073280.json").read_text())
 cxo = xr["chandra_csc21_per_obs"]
 fluxes_c = [float(r["flux_aper_b"]) for r in cxo]
-print(f"  Chandra CSC 2.1 (Wright+23 [WDG2023] 4845): {len(cxo)} obs (2010-02-22 to 2010-03-08), F_b={min(fluxes_c):.2e}..{max(fluxes_c):.2e} erg/s/cm2")
-# 2004-06-20 (MJD 53176.3) vs 2014-06-25 (MJD 56833.2)
-dt_xmm = 56833.2 - 53176.3
-print(f"  XMM 2004 vs 2014 separation: {dt_xmm:.1f} d = {dt_xmm / P_nss:.2f} orbital cycles (both near periastron phase -0.06/-0.04; single MOS2 obs in 2014)")
+dates_c = sorted(r["gti_obs"][:10] for r in cxo)
+print(f"  Chandra CSC 2.1 (Wright+23 [WDG2023] 4845): {len(cxo)} obs ({dates_c[0]} to {dates_c[-1]}), F_b={min(fluxes_c):.2e}..{max(fluxes_c):.2e} erg/s/cm2")
+xmm_obs = [r for r in xr["xmm_5xmm_dr15"] if r.get("obs_id")]
+mjd_2004 = min(float(r["mjd_first"]) for r in xmm_obs)
+mjd_2014 = max(float(r["mjd_first"]) for r in xmm_obs)
+dt_xmm = mjd_2014 - mjd_2004
+ph_2004 = ((mjd_2004 - Tp_nss_mjd) / P_nss + 0.5) % 1.0 - 0.5
+ph_2014 = ((mjd_2014 - Tp_nss_mjd) / P_nss + 0.5) % 1.0 - 0.5
+print(f"  XMM 2004 vs 2014 separation: {dt_xmm:.1f} d = {dt_xmm / P_nss:.2f} orbital cycles (both near periastron phase {ph_2004:+.2f}/{ph_2014:+.2f}; single MOS2 obs in 2014)")
 
 print("\n=== 2. ARCHIVED CHECK: OGLE-2015-BLG-0142 / Gaia DR4 4042386316815947648 ===")
 tm, alm, errm, spm, cpm, pfm = load_astro(4042386316815947648)

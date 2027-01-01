@@ -41,7 +41,8 @@
         "pos_ascending_node_deg": 42.1,
         "a0_mas": 0.765,
         "a0_err_mas": 0.030,
-        "t_periastron_mjd": 58091.4,
+        "t_periastron_mjd": 58090.9,
+        "t_periastron_ref_epoch": "J2017.5 (MJD 57936.375)",
         "t_periastron_err_d": 36.7,
         "significance": 25.7,
         "gof": 4.26,
@@ -80,11 +81,11 @@
       },
       "eclipses": [
         {"cycle": 0, "mjd_neowise_visit1": 56800.8, "note": "First NEOWISE visit already declining (W1=6.98 -> 7.76); XMM 2014-06-25 MOS2-only detection (3.02 cycles after 2004 same-phase non-detections)"},
-        {"cycle": 1, "mjd_cent": 58004.5, "phase_vs_dr4_tp": -0.072, "depth_mag": 1.06, "band": "Gaia G", "neowise_w1": 7.01},
-        {"cycle": 2, "mjd_cent": 59207.1, "phase_vs_dr4_tp": -0.079, "depth_mag": 2.51, "band": "ZTF r", "neowise_w1": 6.41},
+        {"cycle": 1, "mjd_cent": 58004.5, "phase_vs_dr4_tp": -0.071, "depth_mag": 1.06, "band": "Gaia G", "neowise_w1": 7.01},
+        {"cycle": 2, "mjd_cent": 59207.1, "phase_vs_dr4_tp": -0.078, "depth_mag": 2.51, "band": "ZTF r", "neowise_w1": 6.41},
         {"cycle": 3, "mjd_cent": 60534.0, "phase_vs_dr4_tp": 0.017, "depth_mag": "2.73 r / ~3.0 g", "band": "ZTF r/g", "neowise_w1": 6.62}
       ],
-      "predicted_cycle_4": "Late 2027 - late 2028 (centroid MJD ~61771 +/- 75, ~Jan 2028)",
+      "predicted_cycle_4": "Mid-2027 - late 2028 (deepest ~Nov 2027 - Feb 2028; centroid MJD ~61760 +/- 75, bridging DR4 periastron #4 at 61724 and E3+1257d at 61791)",
       "prior_public_work": "Wright+23 ([WDG2023] 4845), Guarcello+13/23 (#33377 flat-spectrum disk), Kashyap+23, Gaia21cet/AT 2021lfn, ATLAS (Heinze+18), ZTF (Chen+20), Frostbyrne (2026, Zenodo 24943347), N. Dhakad (nihan-dipper-lab, Dec 2026), official DR4 NSS Orbital row. Linking DR4 orbit + OOE check to the recurring eclipses/NEOWISE brightenings appears new."
     },
     {

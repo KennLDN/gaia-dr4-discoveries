@@ -270,8 +270,8 @@ for x0, x1, txt in [
     ax1.axvspan(x0, x1, color="#f78166", alpha=0.09)
     ax1.text(0.5 * (x0 + x1), -0.82, txt, ha="center", va="top", fontsize=8.2, color="#ffa657", fontweight="bold")
 
-ax1.axvspan(61560, 62040, facecolor="#bc8cff", alpha=0.14, hatch="//", edgecolor="#bc8cff")
-ax1.text(61800, 1.40, "Predicted\nEclipse 4\nMJD 61771 ± 75\n(Late 2027–28)", ha="center", va="center", fontsize=8.1, color="#e2c5ff", fontweight="bold")
+ax1.axvspan(61500, 62050, facecolor="#bc8cff", alpha=0.14, hatch="//", edgecolor="#bc8cff")
+ax1.text(61775, 1.45, "Predicted\nEclipse 4\nMid-2027 – Late 2028\nDeepest ~Nov 27–Feb 28\n(MJD ~61760 ± 75)", ha="center", va="center", fontsize=7.5, color="#e2c5ff", fontweight="bold")
 
 ax1.set_ylim(3.55, -0.95)
 ax1.set_xlim(56650, 62150)
@@ -285,13 +285,13 @@ ax_ir = fig.add_subplot(gs[1, :], sharex=ax1)
 ax_ir.plot(nw_v[:, 0], nw_v[:, 1], "o-", c="#ffa657", lw=2.0, ms=5.0, label="NEOWISE W1 (3.4 μm, 411 exp.)")
 ax_ir.plot(nw_v[:, 0], nw_v[:, 2], "s-", c="#ff7b72", lw=1.8, ms=4.8, label="NEOWISE W2 (4.6 μm)")
 ax_ir.axvline(56833.2, color="#d2a8ff", lw=1.6, ls="--")
-for x0, x1 in [(56740, 56980), (57880, 58220), (59020, 59520), (60280, 60880)]:
+for x0, x1 in [(57880, 58220), (59020, 59520), (60280, 60880)]:
     ax_ir.axvspan(x0, x1, color="#ffa657", alpha=0.09)
-ax_ir.axvspan(61560, 62040, facecolor="#bc8cff", alpha=0.11, hatch="//", edgecolor="#bc8cff")
+ax_ir.axvspan(61500, 62050, facecolor="#bc8cff", alpha=0.11, hatch="//", edgecolor="#bc8cff")
 ax_ir.invert_yaxis()
 ax_ir.set_ylabel("NEOWISE (mag)")
 ax_ir.set_xlabel("MJD (56658 = 2014, 58119 = 2018, 59580 = 2022, 61041 = 2026, 61771 = 2028)")
-ax_ir.set_title("NEOWISE-R Mid-IR: 3 Brightenings (0.4–1.0 mag) Coincident with Eclipses + 2014 Decline (W1 < 8 near saturation)", fontsize=9.6)
+ax_ir.set_title("NEOWISE-R Mid-IR: 3 Brightenings (0.4–1.0 mag) Coincident with Eclipses + May 2014 Decline (W1 < 8 near saturation)", fontsize=9.5)
 ax_ir.grid(True, alpha=0.4)
 ax_ir.legend(loc="lower right", fontsize=8.0, ncol=2)
 
@@ -312,7 +312,7 @@ An, Bn, Fn, Gn = campbell_to_ti(
 En = solve_kepler(phi, e_nss)
 Xn, Yn = np.cos(En) - e_nss, math.sqrt(1 - e_nss ** 2) * np.sin(En)
 ax2.plot(Bn * Xn + Gn * Yn, An * Xn + Fn * Yn, "--", c="#ffa657", lw=1.8, label="DR4 NSS (P=1211d, e=0.28, i=36°)")
-ax2.scatter([Bn * (1 - e_nss)], [An * (1 - e_nss)], s=65, c="#ff7b72", marker="*", zorder=6, label="DR4 Periastron (MJD 58091±37)")
+ax2.scatter([Bn * (1 - e_nss)], [An * (1 - e_nss)], s=65, c="#ff7b72", marker="*", zorder=6, label="DR4 Periastron (MJD 58090.9±37)")
 
 # OOE orbit + 1-D AL-projected residuals
 Ec = solve_kepler(phi, orb_ooe["e"])
@@ -330,13 +330,13 @@ decm = orb_ooe["A"] * Xo + orb_ooe["F"] * Yo
 dr_al = al_orb_obs - (ram * sp[mask_ooe] + decm * cp[mask_ooe])
 ax2.scatter(ram + dr_al * sp[mask_ooe], decm + dr_al * cp[mask_ooe], s=14, c="#79c0ff", alpha=0.8, label="73 OOE Transits (model + 1D res.)")
 ax2.set_aspect("equal")
-ax2.set_xlim(1.05, -1.05)
-ax2.set_ylim(-1.45, 0.92)
+ax2.set_xlim(1.00, -1.00)
+ax2.set_ylim(-0.92, 0.92)
 ax2.set_xlabel("Δα* (mas)")
 ax2.set_ylabel("Δδ (mas)")
 ax2.set_title("DR4 NSS Orbit & Out-of-Eclipse Check")
 ax2.grid(True, alpha=0.4)
-ax2.legend(fontsize=6.9, loc="lower left")
+ax2.legend(fontsize=7.2, loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=1)
 
 # Panel D: UXor Color-Magnitude Track (ISM-like shallow -> scattered-light blueing at depth)
 ax3 = fig.add_subplot(gs[2, 1])
@@ -415,7 +415,7 @@ ax4.set_ylim(0.5, 130)
 ax4.grid(True, which="both", alpha=0.35)
 ax4.legend(fontsize=7.0, loc="lower left")
 
-fig.savefig(OUT / "fig1_crown_jewel_2067758820083073280.png", bbox_inches="tight")
+fig.savefig(OUT / "fig1_gaia21cet_2067758820083073280.png", bbox_inches="tight")
 plt.close(fig)
 
 # =====================================================================
