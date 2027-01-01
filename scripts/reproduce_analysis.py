@@ -169,9 +169,9 @@ dtm = (tm - 2400.0)/365.25
 res = (alm - (p5m[0]*spm + p5m[1]*cpm + p5m[2]*pfm + p5m[3]*dtm*spm + p5m[4]*dtm*cpm)) / errm
 in_ev = np.abs(tm - t_max) <= 400
 print(f"  Baseline chi2/dof={c5m/(bm.sum()-5):.2f} (N={bm.sum()}) -> In-event chi2/N={np.mean(res[in_ev]**2):.2f} (N={in_ev.sum()})")
-print(f"  GR sign-flip range in event: min={res[in_ev].min():+.2f} sigma (pre-peak), max={res[in_ev].max():+.2f} sigma (post-peak)")
+print(f"  In-event along-scan extrema: pre-peak min={res[in_ev & (tm<t_max)].min():+.2f} sigma, post-peak max={res[in_ev & (tm>t_max)].max():+.2f} sigma (overall max={res[in_ev].max():+.2f} sigma at dt=-255 d, antiparallel scan)")
 
-print("\n=== 3. MATCHED-FILTER DARK COMPACT BINARY: Gaia DR4 5242110217315765248 ===")
+print("\n=== 3. MATCHED-FILTER X-RAY ASTROMETRIC/SB1 BINARY: Gaia DR4 5242110217315765248 ===")
 rv5 = load_rvs(5242110217315765248)
 t5, al5, err5, sp5, cp5, pf5 = load_astro(5242110217315765248)
 P5 = 36.5208
@@ -182,7 +182,7 @@ K5 = math.hypot(prv[1], prv[2]); Tp5 = (-math.atan2(prv[2], prv[1])/(2*np.pi)*P5
 c5_5, _ = fit_5p(t5, al5, err5, sp5, cp5, pf5)
 o5 = fit_orb(t5, al5, err5, sp5, cp5, pf5, P5, 0.0, Tp5)
 print(f"  SB1: P={P5:.4f} d, K1={K5:.2f} km/s | Matched-filter astrometry: chi2 {c5_5:.1f} -> {o5['chi2']:.1f} (dchi2=+{c5_5-o5['chi2']:.1f})")
-print(f"  Extracted: a0={o5['a0']:.4f} mas, inc={o5['inc']:.1f} deg (edge-on, fluxratio=0)")
+print(f"  Extracted: a0={o5['a0']:.4f} mas, inc={o5['inc']:.1f} deg (edge-on; fluxratio ~ 0 to 0.1 vs giant)")
 
 print("\n=== 4. MINI GAIA-BH3: Gaia DR4 4189125046835748352 ===")
 tb, alb, errb, spb, cpb, pfb = load_astro(4189125046835748352)
@@ -190,9 +190,9 @@ c5b, _ = fit_5p(tb, alb, errb, spb, cpb, pfb)
 ob = opt_orb(tb, alb, errb, spb, cpb, pfb, 889.0)
 print(f"  Astrometry (N={len(tb)}): chi2 {c5b:.1f} -> {ob['chi2']:.1f}, P={ob['P']:.1f} d, e={ob['e']:.3f}, a0={ob['a0']:.3f} mas ({ob['a0']/ob['plx']:.2f} AU)")
 
-print("\n=== 5. DEBUNKED OFFICIAL DR4 ALIAS: Gaia DR4 1435385118365916672 ===")
+print("\n=== 5. NON-UNIQUE OFFICIAL DR4 ALIAS: Gaia DR4 1435385118365916672 ===")
 td, ald, errd, spd, cpd, pfd = load_astro(1435385118365916672)
 o91 = opt_orb(td, ald, errd, spd, cpd, pfd, 91.03)
 o25 = opt_orb(td, ald, errd, spd, cpd, pfd, 2500.0)
 print(f"  Official alias: P={o91['P']:.2f} d, a0={o91['a0']:.3f} mas, chi2={o91['chi2']:.1f}")
-print(f"  Long-P M-dwarf: P={o25['P']:.1f} d, a0={o25['a0']:.3f} mas, chi2={o25['chi2']:.1f} (LOWER chi2!)")
+print(f"  Long-P M-dwarf: P={o25['P']:.1f} d, a0={o25['a0']:.3f} mas, chi2={o25['chi2']:.1f} (essentially tied; 91 d solution is not unique)")

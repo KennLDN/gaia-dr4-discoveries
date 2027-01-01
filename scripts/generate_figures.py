@@ -203,7 +203,7 @@ ax1.scatter(zr[:,0], zr[:,1] - base_zr, s=7, c="#f78166", alpha=0.75, label="Pal
 ax1.scatter(zg[:,0], zg[:,1] - base_zg, s=6, c="#3fb950", alpha=0.55, label="Palomar ZTF g (1,453 epochs)", zorder=2)
 
 ax1.axvline(56833.2, color="#d2a8ff", lw=2.0, ls="--", zorder=5)
-ax1.text(56833.2 + 45, 0.85, "XMM 10× Hard X-Ray Flare\n2014-06-25 (Lx = 1.03×10³² erg/s)\n72% > 4.5 keV · Right at Periastron!", color="#d2a8ff", fontsize=8.4, fontweight="bold", va="top")
+ax1.text(56833.2 + 45, 0.85, "XMM bright state, 2014-06-25\n(L_X ≈ 1.0×10³² erg/s)\nRight at Cycle 0 periastron!", color="#d2a8ff", fontsize=8.4, fontweight="bold", va="top")
 
 for x0, x1, txt in [(57917, 58199, "Eclipse #1 (2017–18)\n+1.07 mag"),
                     (59028, 59517, "Eclipse #2 (2020–21)\n+2.52 mag"),
@@ -212,7 +212,7 @@ for x0, x1, txt in [(57917, 58199, "Eclipse #1 (2017–18)\n+1.07 mag"),
     ax1.text(0.5*(x0+x1), -0.35, txt, ha="center", va="top", fontsize=8.0, color="#ffa657", fontweight="bold")
 
 ax1.axvspan(61620, 62020, facecolor="#bc8cff", alpha=0.16, hatch="//", edgecolor="#bc8cff")
-ax1.text(61820, 1.45, "PREDICTED\nECLIPSE #4\n+ X-Ray Flare\nLate 2027–2028", ha="center", va="center", fontsize=8.4, color="#e2c5ff", fontweight="bold")
+ax1.text(61820, 1.45, "PREDICTED\nECLIPSE #4\n+ X-Ray Window\nLate 2027–2028", ha="center", va="center", fontsize=8.4, color="#e2c5ff", fontweight="bold")
 
 ax1.set_ylim(3.55, -0.55); ax1.set_xlim(56650, 62150)
 ax1.set_ylabel("Optical Δmag (dimmer ↓)")
@@ -303,6 +303,57 @@ ax4.set_title("Blazing Dust-Disk IR Excess (K−W4 = +6.53)")
 ax4.set_xlim(0.4, 28); ax4.set_ylim(0.5, 130); ax4.grid(True, which="both", alpha=0.35); ax4.legend(fontsize=7.3, loc="lower left")
 
 fig.savefig(OUT / "fig1_crown_jewel_2067758820083073280.png", bbox_inches="tight")
+plt.close(fig)
+
+# =====================================================================
+# FIG 2: FREE-FLOATING MICROLENS 4042386316815947648 (MATCHING reproduce_analysis.py)
+# =====================================================================
+print("Rendering updated Fig 2 (matching reproduce_analysis.py transit stats)...")
+G_m = load_phot(4042386316815947648)["G"]
+tm, alm, errm, spm, cpm, pfm = load_astro(4042386316815947648)
+t_max = 2165.42; t_E = 236.85
+base_Gm = float(np.median(G_m[np.abs(G_m[:,0] - t_max) > 400, 2]))
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.1), dpi=140)
+fig.subplots_adjust(wspace=0.24)
+t_grid = np.linspace(1650, 3600, 600)
+u_g = np.sqrt(0.235**2 + ((t_grid - t_max)/t_E)**2)
+A_g = (u_g**2 + 2) / (u_g * np.sqrt(u_g**2 + 4))
+ax1.errorbar(G_m[:,0], G_m[:,2], yerr=G_m[:,3], fmt="o", ms=5, c="#58a6ff", ecolor="#30363d", capsize=2, label="Gaia DR4 G Photometry")
+ax1.plot(t_grid, base_Gm - 2.5*np.log10(A_g), "-", c="#ffa657", lw=2.0, label="Paczyński Model (t_E=236.9 d, f_s=1.00)")
+ax1.axvline(t_max, color="#ff7b72", ls="--", lw=1.2)
+ax1.text(t_max+60, 17.65, "Peak +1.59 mag (Dec 2015)\nt_max = 2165.42\n100% Dark Lens (f_s = 1.00)\nM_L = 2.07 ± 0.80 M☉\nd_L ≈ 1.8 kpc", color="#ffa657", fontsize=8.6, fontweight="bold")
+ax1.invert_yaxis(); ax1.set_xlim(1700, 3450)
+ax1.set_xlabel("Gaia Time (BJD − 2455197.5 d)"); ax1.set_ylabel("Gaia G Magnitude")
+ax1.set_title("Gaia DR4 4042386316815947648 (Dark Lens)", fontsize=10.2)
+ax1.grid(True, alpha=0.4); ax1.legend(loc="lower right", fontsize=8.2)
+
+base_mask = np.abs(tm - t_max) > 400
+c5m, p5m, _ = fit_5p(tm[base_mask], alm[base_mask], errm[base_mask], spm[base_mask], cpm[base_mask], pfm[base_mask])
+dt_m = (tm - 2400.0)/365.25
+pred5_m = p5m[0]*spm + p5m[1]*cpm + p5m[2]*pfm + p5m[3]*dt_m*spm + p5m[4]*dt_m*cpm
+res_m = alm - pred5_m
+sig_m = res_m / errm
+in_ev = np.abs(tm - t_max) <= 400
+chi2_base = c5m / (base_mask.sum() - 5)
+chi2_ev = float(np.mean(sig_m[in_ev]**2))
+pre_ev = in_ev & ((tm - t_max) < 0)
+post_ev = in_ev & ((tm - t_max) > 0)
+idx_pre = np.where(pre_ev)[0][np.argmin(sig_m[pre_ev])]
+idx_post = np.where(post_ev)[0][np.argmax(sig_m[post_ev])]
+
+ax2.axhline(0, color="#8b949e", ls=":", lw=1.2)
+ax2.axvline(0, color="#ff7b72", ls="--", lw=1.2, label="Peak Light (t_max)")
+ax2.errorbar(tm[~in_ev] - t_max, res_m[~in_ev], yerr=errm[~in_ev], fmt="o", ms=4, c="#8b949e", alpha=0.55, label=f"Baseline (N={base_mask.sum()}, χ²/ν = {chi2_base:.2f})")
+ax2.errorbar(tm[in_ev] - t_max, res_m[in_ev], yerr=errm[in_ev], fmt="s", ms=6.5, c="#f78166", ecolor="#ffa657", capsize=2.5, zorder=5, label=f"In-Event ΔAL (N={in_ev.sum()}, χ²/N = {chi2_ev:.2f})")
+ax2.annotate(f"Pre-peak (−43 d): {sig_m[idx_pre]:+.1f}σ", xy=(tm[idx_pre]-t_max, res_m[idx_pre]), xytext=(-370, -1.75), color="#79c0ff", fontsize=8.4, fontweight="bold", arrowprops=dict(arrowstyle="->", color="#79c0ff"))
+ax2.annotate(f"Post-peak (+125 d): {sig_m[idx_post]:+.1f}σ", xy=(tm[idx_post]-t_max, res_m[idx_post]), xytext=(165, 2.25), color="#ffa657", fontsize=8.4, fontweight="bold", arrowprops=dict(arrowstyle="->", color="#ffa657"))
+ax2.set_xlim(-450, 520); ax2.set_ylim(-2.4, 2.9)
+ax2.set_xlabel("Time Relative to Peak t − t_max (days)"); ax2.set_ylabel("Along-Scan Centroid Residual ΔAL (mas)")
+ax2.set_title("Raw-Transit Astrometric Excess (θ_E = 2.73 ± 0.73 mas)", fontsize=10.2)
+ax2.grid(True, alpha=0.4); ax2.legend(loc="lower right", fontsize=8.0)
+
+fig.savefig(OUT / "fig2_microlens_4042386316815947648.png", bbox_inches="tight")
 plt.close(fig)
 
 # =====================================================================
@@ -411,6 +462,7 @@ plt.close(fig)
 if Path("/content/repo_data.tar.gz").exists():
     with tarfile.open("updated_figs.tar.gz", "w:gz") as tf:
         tf.add("figures/fig1_crown_jewel_2067758820083073280.png")
+        tf.add("figures/fig2_microlens_4042386316815947648.png")
         tf.add("figures/fig4_ellipsoidal_xray_4077_4066.png")
         tf.add("figures/fig6_debunked_alias_1435385118365916672.png")
-print("UPDATED FIG 1, FIG 4 & FIG 6 SUCCESSFULLY!")
+print("UPDATED FIG 1, FIG 2, FIG 4 & FIG 6 SUCCESSFULLY!")
