@@ -1,12 +1,19 @@
-# Dossier 02: `Gaia DR4 4042386316815947648`
+# Dossier 02: `Gaia DR4 4042386316815947648` (`OGLE-2015-BLG-0142`)
 
-**Unreported Isolated Free-Floating Neutron Star / Lower-Mass-Gap Black Hole Candidate (`M_L = 2.07 ± 0.80 M☉`) with Direct Raw-Transit GR Astrometric Deflection**
+**Independent Raw-Transit Check of the Isolated Compact-Object / Black Hole Microlens Candidate `OGLE-2015-BLG-0142`**
 
 ![Diagnostic Figure 2](../figures/fig2_microlens_4042386316815947648.png)
 
-## Key Parameters
+## Prior Public Work & Attribution
+- **OGLE-IV Discovery (2015):** Flagged in 2015 as **`OGLE-2015-BLG-0142`** (`RA = 17:56:35.58, Dec = −33:56:22.6`, `t_E = 239.8 ± 1.8 d`, peak `2015-12-16`).
+- **December 2026 Gaia DR4 Public Reports:** Already publicly analyzed as an isolated compact-object / black hole candidate across multiple Zenodo releases:
+  - Advait Paliwal (2026-12-03, [zenodo.org/records/24771867](https://zenodo.org/records/24771867))
+  - Nolan Andrews, Melissa Andrews & Gabriella Andrews (2026-12-08, [zenodo.org/records/24982014](https://zenodo.org/records/24982014))
+  - Sean Russell (2026-12-11, [zenodo.org/records/25082084](https://zenodo.org/records/25082084))
+  - Arman Ghavami (2026-12-13, [zenodo.org/records/25138229](https://zenodo.org/records/25138229)) — noting that using the published OGLE-IV parallax (`π_E ≈ 0.058`) rather than Gaia DR4's `π_E = 0.162 ± 0.045` yields **`M_L ≈ 5.8 M☉`** (black hole regime) instead of `2.07 ± 0.80 M☉`.
+
+## Key Parameters (Gaia DR4 Only)
 - **Coordinates:** `RA = 269.14822°`, `Dec = −33.93964°` (`l = 356.886°, b = −4.564°`), `G = 18.970`, `BP − RP = 1.710`.
-- **Literature Check:** **0 hits** on TNS, arXiv, ADS, or SIMBAD (unlike the other three massive DR4 astrometric lenses `AT 2017kjr`, `AT 2017kjs`, and `Niflysia`).
 - **Photometric Microlens (`gaiadr4.vari_microlensing`):**
   - Einstein crossing time: **`t_E = 236.85 ± 7.49 d`** (`t_max = 2165.42` = Dec 2015, peak `+1.59 mag`).
   - Blending fraction: **`f_s,G = 1.000 ± 0.057` (100% dark lens!)**. A single main-sequence star of `2.07 M☉` at `~1.8 kpc` would outshine the `G = 18.97` background source by several magnitudes even with bulge extinction, and is strongly excluded.

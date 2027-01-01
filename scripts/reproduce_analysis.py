@@ -178,7 +178,7 @@ P5 = 36.5208
 phi = 2*np.pi*rv5[:,0]/P5
 Arv = np.column_stack([np.ones_like(phi), np.cos(phi), np.sin(phi)])
 w = 1.0/rv5[:,3]; prv, *_ = np.linalg.lstsq(Arv*w[:,None], rv5[:,2]*w, rcond=None)
-K5 = math.hypot(prv[1], prv[2]); Tp5 = (-math.atan2(prv[2], prv[1])/(2*np.pi)*P5) % P5
+K5 = math.hypot(prv[1], prv[2]); Tp5 = (math.atan2(prv[2], prv[1])/(2*np.pi)*P5) % P5
 c5_5, _ = fit_5p(t5, al5, err5, sp5, cp5, pf5)
 o5 = fit_orb(t5, al5, err5, sp5, cp5, pf5, P5, 0.0, Tp5)
 print(f"  SB1: P={P5:.4f} d, K1={K5:.2f} km/s | Matched-filter astrometry: chi2 {c5_5:.1f} -> {o5['chi2']:.1f} (dchi2=+{c5_5-o5['chi2']:.1f})")

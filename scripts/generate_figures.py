@@ -325,7 +325,7 @@ ax1.axvline(t_max, color="#ff7b72", ls="--", lw=1.2)
 ax1.text(t_max+60, 17.65, "Peak +1.59 mag (Dec 2015)\nt_max = 2165.42\n100% Dark Lens (f_s = 1.00)\nM_L = 2.07 ± 0.80 M☉\nd_L ≈ 1.8 kpc", color="#ffa657", fontsize=8.6, fontweight="bold")
 ax1.invert_yaxis(); ax1.set_xlim(1700, 3450)
 ax1.set_xlabel("Gaia Time (BJD − 2455197.5 d)"); ax1.set_ylabel("Gaia G Magnitude")
-ax1.set_title("Gaia DR4 4042386316815947648 (Dark Lens)", fontsize=10.2)
+ax1.set_title("Gaia DR4 4042386316815947648 (OGLE-2015-BLG-0142)", fontsize=10.2)
 ax1.grid(True, alpha=0.4); ax1.legend(loc="lower right", fontsize=8.2)
 
 base_mask = np.abs(tm - t_max) > 400
@@ -354,6 +354,66 @@ ax2.set_title("Raw-Transit Astrometric Excess (θ_E = 2.73 ± 0.73 mas)", fontsi
 ax2.grid(True, alpha=0.4); ax2.legend(loc="lower right", fontsize=8.0)
 
 fig.savefig(OUT / "fig2_microlens_4042386316815947648.png", bbox_inches="tight")
+plt.close(fig)
+
+# =====================================================================
+# FIG 3: MATCHED-FILTER 11σ ASTROMETRIC/SB1 X-RAY BINARY 5242110217315765248
+# =====================================================================
+print("Rendering fixed Fig 3 (exact RV phase sign + honest companion labels)...")
+rv5 = load_rvs(5242110217315765248)
+ph5 = load_phot(5242110217315765248)
+t5, al5, err5, sp5, cp5, pf5 = load_astro(5242110217315765248)
+P5 = 36.5208
+phi_rv = 2*np.pi*rv5[:,0]/P5
+Arv = np.column_stack([np.ones_like(phi_rv), np.cos(phi_rv), np.sin(phi_rv)])
+wrv = 1.0/rv5[:,3]
+prv, *_ = np.linalg.lstsq(Arv*wrv[:,None], rv5[:,2]*wrv, rcond=None)
+K5 = math.hypot(prv[1], prv[2])
+Tp5 = (math.atan2(prv[2], prv[1]) / (2*np.pi) * P5) % P5
+
+orb5 = fit_orb(t5, al5, err5, sp5, cp5, pf5, P5, 0.0, Tp5)
+chi2_5p, p5_0, _ = fit_5p(t5, al5, err5, sp5, cp5, pf5)
+dchi2_5 = chi2_5p - orb5["chi2"]
+
+fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(14.2, 4.8), dpi=140)
+fig.subplots_adjust(wspace=0.26)
+
+ph_obs = ((rv5[:,0] - Tp5)/P5) % 1.0
+ph_g = np.linspace(0, 1, 200)
+ax1.errorbar(ph_obs, rv5[:,2], yerr=rv5[:,3], fmt="o", ms=5, c="#58a6ff", ecolor="#30363d", capsize=2)
+ax1.plot(ph_g, prv[0] + K5*np.cos(2*np.pi*ph_g), "-", c="#ffa657", lw=2.0, label=f"K₁={K5:.1f} km/s\nf(M)=0.181 M☉")
+ax1.set_xlabel("Orbital Phase (P = 36.52 d)"); ax1.set_ylabel("Radial Velocity (km/s)")
+ax1.set_title("Gaia DR4 Raw SB1 RV Curve")
+ax1.grid(True, alpha=0.4); ax1.legend(fontsize=8.2)
+
+th = np.linspace(0, 2*np.pi, 200)
+ra5 = orb5["B"]*np.cos(th) + orb5["G"]*np.sin(th)
+dec5 = orb5["A"]*np.cos(th) + orb5["F"]*np.sin(th)
+ax2.plot(ra5, dec5, c="#3fb950", lw=2.2, label=f"a₀={orb5['a0']:.4f} mas\ninc={orb5['inc']:.1f}° (Edge-On)\nΔχ²=+{dchi2_5:.1f} (11σ)")
+p5_lin = orb5["p"][:5]; dt5 = (t5 - 2400.0)/365.25
+al5_res = al5 - (p5_lin[0]*sp5 + p5_lin[1]*cp5 + p5_lin[2]*pf5 + p5_lin[3]*dt5*sp5 + p5_lin[4]*dt5*cp5)
+M5 = 2*np.pi*(t5 - Tp5)/P5
+ram = orb5["B"]*np.cos(M5) + orb5["G"]*np.sin(M5)
+decm = orb5["A"]*np.cos(M5) + orb5["F"]*np.sin(M5)
+diff5 = al5_res - (ram*sp5 + decm*cp5)
+ax2.scatter(ram + diff5*sp5, decm + diff5*cp5, s=12, c="#79c0ff", alpha=0.65, label=f"{len(t5)} Raw DR4 Transits")
+ax2.set_aspect("equal"); ax2.invert_xaxis()
+ax2.set_xlabel("Δα* (mas)"); ax2.set_ylabel("Δδ (mas)")
+ax2.set_title("Matched-Filter Astrometry → 1.06–1.27 M☉")
+ax2.grid(True, alpha=0.4); ax2.legend(fontsize=7.8, loc="lower left")
+
+for band, col, off in [("BP","#58a6ff",-0.18), ("G","#e6edf3",0.0), ("RP","#f78166",0.18)]:
+    arr = ph5[band]
+    ph_b = ((arr[:,0] - Tp5)/P5) % 1.0
+    ax3.scatter(ph_b, arr[:,2] - np.median(arr[:,2]) + off, s=14, c=col, alpha=0.8, label=f"Gaia {band}")
+ax3.invert_yaxis()
+ax3.set_xlabel("Orbital Phase (P = 36.52 d)"); ax3.set_ylabel("Δmag + offset")
+ax3.set_title("5XMM J105107.9−610336: Photometry")
+ax3.text(0.03, 0.06, "XMM ML=1576 · var=6.7\nL_X = 2.66×10³¹ erg/s (1.74 kpc)\na₀ / (a₁ sin i) ≈ 1.04 (fluxratio ≲ 0.1 vs giant)", transform=ax3.transAxes, fontsize=7.9, color="#d2a8ff", fontweight="bold", bbox=dict(facecolor="#0d1117", edgecolor="#30363d", alpha=0.85))
+ax3.grid(True, alpha=0.4); ax3.legend(fontsize=8.0, loc="upper right", ncol=3)
+
+fig.suptitle("Matched-Filter 11σ Astrometric/SB1 X-Ray Binary — Gaia DR4 5242110217315765248", fontsize=11.3, fontweight="bold", y=1.01)
+fig.savefig(OUT / "fig3_matched_filter_5242110217315765248.png", bbox_inches="tight")
 plt.close(fig)
 
 # =====================================================================
@@ -403,8 +463,8 @@ for band, col, off, lbl in [("BP","#58a6ff",-0.15,"BP (A₂=0.107)"),("G","#e6ed
     ax.scatter(np.concatenate([ph,ph+1]), np.concatenate([dm,dm]), s=15, c=col, alpha=0.8, label=lbl)
 ax.invert_yaxis(); ax.set_xlim(0, 1.5)
 ax.set_xlabel("Orbital Phase (P = 8.9415 d)"); ax.set_ylabel("Δmag + offset")
-ax.set_title("4066485038877544832 (5XMM/2CXO J180918.2−233438): Zero Blue Dilution")
-ax.text(0.03, 0.06, "A₂(BP) > A₂(G) > A₂(RP): Dark Companion\nq = 1.76 · Dual Chandra (0.54\") + XMM", transform=ax.transAxes, fontsize=7.8, color="#3fb950", fontweight="bold", bbox=dict(facecolor="#0d1117", edgecolor="#30363d", alpha=0.85))
+ax.set_title("4066485038877544832 (5XMM/2CXO J180918.2−233438): Multi-Band Ellipsoidal LC")
+ax.text(0.03, 0.06, "A₂(BP)=0.107 > A₂(G)=0.093 > A₂(RP)=0.061\nDual Chandra (0.54″, var_flag=T) + XMM", transform=ax.transAxes, fontsize=7.8, color="#3fb950", fontweight="bold", bbox=dict(facecolor="#0d1117", edgecolor="#30363d", alpha=0.85))
 ax.grid(True, alpha=0.4); ax.legend(fontsize=7.6, loc="upper right", ncol=3)
 
 ax = axes[1, 1]
@@ -463,6 +523,7 @@ if Path("/content/repo_data.tar.gz").exists():
     with tarfile.open("updated_figs.tar.gz", "w:gz") as tf:
         tf.add("figures/fig1_crown_jewel_2067758820083073280.png")
         tf.add("figures/fig2_microlens_4042386316815947648.png")
+        tf.add("figures/fig3_matched_filter_5242110217315765248.png")
         tf.add("figures/fig4_ellipsoidal_xray_4077_4066.png")
         tf.add("figures/fig6_debunked_alias_1435385118365916672.png")
-print("UPDATED FIG 1, FIG 2, FIG 4 & FIG 6 SUCCESSFULLY!")
+print("UPDATED FIG 1, FIG 2, FIG 3, FIG 4 & FIG 6 SUCCESSFULLY!")

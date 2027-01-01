@@ -35,33 +35,35 @@
         "period_d": 1170.6, "period_all_d": 1211.6, "eccentricity": 0.320,
         "a0_mas": 0.708, "a0_au": 1.21, "inc_deg": 38.3, "fM_msun": 0.174
       },
+      "prior_public_work": "Gaia21cet / AT 2021lfn (unfollowed 2021-04-04 alert, unperiodic VSX YSO); repeating dips & IR changes also listed by N. Dhakad (github.com/namandhakad712/nihan-dipper-lab, Dec 2026). Astrometric orbit & X-ray match appear new.",
       "eclipses": [
-        {"cycle": 0, "mjd_neowise_peak": 56800.8, "mjd_xmm_flare": 56833.2, "note": "NEOWISE IR peak (W1=6.98) + XMM 10x hard flare (Lx=1.03e32 erg/s, 72%>4.5 keV)"},
+        {"cycle": 0, "mjd_neowise_peak": 56800.8, "mjd_xmm_bright_state": 56833.2, "note": "NEOWISE IR peak (W1=6.98) + XMM bright state (obs 0656580701, ML=44.8, Lx~1.03e32 erg/s, 2-4.5 keV 4.8-sigma above three 2004 ML<=1 non-detections)"},
         {"cycle": 1, "mjd_cent": 57999.5, "depth_mag": 1.067, "band": "Gaia G", "neowise_w1": 7.014},
         {"cycle": 2, "mjd_cent": 59217.4, "depth_mag": 2.524, "band": "ZTF r/g", "neowise_w1": 6.414},
         {"cycle": 3, "mjd_cent": 60513.6, "depth_mag": 3.165, "band": "ZTF g (+2.74 r)", "neowise_w1": 6.621}
       ],
       "predicted_cycle_4": "Ingress ~Oct 2027 - Jan 2028 (MJD 61680-61780), peak ~Jan 2028 (MJD 61771 +/- 45), egress through late 2028",
-      "literature_hits": 0
+      "published_papers": 0
     },
     {
       "rank": 2,
       "gaia_dr4_source_id": 4042386316815947648,
+      "ogle_id": "OGLE-2015-BLG-0142",
       "ra_deg": 269.14822,
       "dec_deg": -33.93964,
       "g_mag": 18.970,
       "t_E_d": 236.85,
       "t_max_gaia": 2165.42,
       "fs_g": 1.000,
-      "pi_E": 0.162,
-      "pi_E_err": 0.045,
+      "pi_E_gaia": 0.162,
+      "pi_E_gaia_err": 0.045,
       "theta_E_mas": 2.732,
       "theta_E_err_mas": 0.725,
-      "lens_mass_msun": 2.07,
-      "lens_mass_err_msun": 0.80,
-      "lens_dist_kpc": 1.76,
-      "raw_gr_sign_flip": "-3.7 sigma pre-peak -> +5.4 sigma post-peak",
-      "literature_hits": 0
+      "lens_mass_gaia_only_msun": 2.07,
+      "lens_mass_gaia_only_err_msun": 0.80,
+      "lens_dist_kpc": 1.8,
+      "raw_astrometric_excess": "baseline N=43 (chi2/dof=2.36) -> in-event N=11 (chi2/N=7.73); -3.09 sigma pre-peak (-43 d) to +4.68 sigma post-peak (+125 d)",
+      "prior_public_work": "OGLE-2015-BLG-0142; Dec 2026 Zenodo notes by A. Paliwal (24771867), N. Andrews et al. (24982014), S. Russell (25082084), and A. Ghavami (25138229, using OGLE pi_E~0.058 -> M_L~5.8 Msun)"
     },
     {
       "rank": 3,
@@ -126,7 +128,7 @@
       "eccentricity": 0.177,
       "m2_msun": 2.46,
       "periodogram_dchi2_margin": ">920",
-      "literature_hits": 0
+      "prior_public_work": "Dec 2026 Zenodo notes by G. Kumar (25050256), W. Taubenheim (25108291), and A. Zarco (25772005)"
     },
     {
       "rank": 7,
@@ -137,7 +139,8 @@
       "g_mag": 15.143,
       "distance_pc": 937,
       "official_dr4_solution": {"period_d": 91.03, "m2_msun": 2.64, "chi2": 60.6},
-      "competing_long_period_family": {"period_range_d": "2000-3500", "best_period_d": 2572, "m2_msun": 0.22, "chi2": 58.1}
+      "competing_long_period_family": {"period_range_d": "2000-3500", "best_period_d": 2572, "m2_msun": 0.22, "chi2": 58.1},
+      "prior_public_work": "Discussed by N. Andrews et al. (Zenodo 24962410, Dec 8) and refuted as a scan-law alias on GitHub (Dec 29)"
     }
   ]
 }
