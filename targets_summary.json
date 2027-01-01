@@ -1,0 +1,142 @@
+{
+  "campaign": "Gaia DR4 Multi-Messenger Deep Discovery Hunt",
+  "date_utc": "2027-01-01",
+  "archives": [
+    "ESA Gaia DR4 (gaia_source, nss_two_body_orbit, vari_summary, vari_microlensing, raw EPOCH_ASTROMETRY/PHOTOMETRY/RVS)",
+    "XMM-Newton 5XMM-DR15 (XSA)",
+    "Chandra Source Catalog 2.1 (CSC 2.1)",
+    "NASA/IPAC Palomar ZTF",
+    "NASA/IPAC 2MASS, AllWISE & NEOWISE-R"
+  ],
+  "targets": [
+    {
+      "rank": 1,
+      "gaia_dr4_source_id": 2067758820083073280,
+      "chandra_id": "2CXO J203319.2+405751",
+      "xmm_id": "5XMM J203319.4+405749",
+      "ra_deg": 308.33041,
+      "dec_deg": 40.96420,
+      "gal_l": 79.951,
+      "gal_b": 0.568,
+      "g_mag": 15.027,
+      "bp_rp": 3.257,
+      "parallax_mas": 0.5545,
+      "parallax_err_mas": 0.0207,
+      "pmra_mas_yr": -2.255,
+      "pmdec_mas_yr": -4.694,
+      "distance_pc": 1750,
+      "ir_photometry": {
+        "J": 11.014, "H": 9.767, "K": 8.742,
+        "W1": 7.084, "W2": 6.354, "W3": 3.973, "W4": 2.216,
+        "K_minus_W4": 6.526, "L_opt_lsun": 59.3, "L_dust_lsun": 74.9, "L_ir_over_L_opt": 1.26
+      },
+      "astrometry_ooe": {
+        "n_transits_ooe": 73, "chi2_5param": 1703.0, "chi2_orbit": 170.4,
+        "period_d": 1170.6, "period_all_d": 1211.6, "eccentricity": 0.320,
+        "a0_mas": 0.708, "a0_au": 1.21, "inc_deg": 38.3, "fM_msun": 0.174
+      },
+      "eclipses": [
+        {"cycle": 0, "mjd_neowise_peak": 56800.8, "mjd_xmm_flare": 56833.2, "note": "NEOWISE IR peak (W1=6.98) + XMM 10x hard flare (Lx=1.03e32 erg/s, 72%>4.5 keV)"},
+        {"cycle": 1, "mjd_cent": 57999.5, "depth_mag": 1.067, "band": "Gaia G", "neowise_w1": 7.014},
+        {"cycle": 2, "mjd_cent": 59217.4, "depth_mag": 2.524, "band": "ZTF r/g", "neowise_w1": 6.414},
+        {"cycle": 3, "mjd_cent": 60513.6, "depth_mag": 3.165, "band": "ZTF g (+2.74 r)", "neowise_w1": 6.621}
+      ],
+      "predicted_cycle_4": "Ingress ~Oct 2027 - Jan 2028 (MJD 61680-61780), peak ~Jan 2028 (MJD 61771 +/- 45), egress through late 2028",
+      "literature_hits": 0
+    },
+    {
+      "rank": 2,
+      "gaia_dr4_source_id": 4042386316815947648,
+      "ra_deg": 269.14822,
+      "dec_deg": -33.93964,
+      "g_mag": 18.970,
+      "t_E_d": 236.85,
+      "t_max_gaia": 2165.42,
+      "fs_g": 1.000,
+      "pi_E": 0.162,
+      "pi_E_err": 0.045,
+      "theta_E_mas": 2.732,
+      "theta_E_err_mas": 0.725,
+      "lens_mass_msun": 2.07,
+      "lens_mass_err_msun": 0.80,
+      "lens_dist_kpc": 1.76,
+      "raw_gr_sign_flip": "-3.7 sigma pre-peak -> +5.4 sigma post-peak",
+      "literature_hits": 0
+    },
+    {
+      "rank": 3,
+      "gaia_dr4_source_id": 5242110217315765248,
+      "xmm_id": "5XMM J105107.9-610336",
+      "ra_deg": 162.78338,
+      "dec_deg": -61.06030,
+      "g_mag": 12.727,
+      "distance_pc": 1739,
+      "period_d": 36.5208,
+      "K1_km_s": 36.3,
+      "fM_msun": 0.181,
+      "matched_filter_dchi2": 135.9,
+      "inc_deg": 82.3,
+      "a0_mas": 0.0731,
+      "a1_sini_mas": 0.0703,
+      "m2_msun": "1.06-1.27",
+      "lx_erg_s": 2.66e31,
+      "literature_hits": 0
+    },
+    {
+      "rank": 4,
+      "gaia_dr4_source_id": 4077423736486539392,
+      "xmm_id": "5XMM J182856.8-233843",
+      "ra_deg": 277.23686,
+      "dec_deg": -23.64553,
+      "g_mag": 14.696,
+      "distance_pc": 1643,
+      "period_d": 23.135659,
+      "A2_gaia_g": 0.0943,
+      "A2_ztf_r": 0.1130,
+      "dMin_mag": 0.0455,
+      "lx_flare_erg_s": 3.77e31,
+      "literature_hits": 0
+    },
+    {
+      "rank": 5,
+      "gaia_dr4_source_id": 4066485038877544832,
+      "xmm_id": "5XMM J180918.2-233438",
+      "chandra_id": "2CXO J180918.2-233437",
+      "ra_deg": 272.32571,
+      "dec_deg": -23.57717,
+      "g_mag": 16.009,
+      "distance_pc": 1514,
+      "period_d": 8.9415,
+      "A2_bp": 0.107,
+      "A2_g": 0.093,
+      "A2_rp": 0.061,
+      "lx_erg_s": 8.10e30,
+      "literature_hits": 0
+    },
+    {
+      "rank": 6,
+      "gaia_dr4_source_id": 4189125046835748352,
+      "ra_deg": 299.93727,
+      "dec_deg": -12.19628,
+      "g_mag": 15.345,
+      "distance_pc": 2424,
+      "mh_dex": -1.72,
+      "period_d": 889.1,
+      "eccentricity": 0.177,
+      "m2_msun": 2.46,
+      "periodogram_dchi2_margin": ">920",
+      "literature_hits": 0
+    },
+    {
+      "rank": 7,
+      "type": "catalog_false_positive_refutation",
+      "gaia_dr4_source_id": 1435385118365916672,
+      "ra_deg": 268.14134,
+      "dec_deg": 60.62189,
+      "g_mag": 15.143,
+      "distance_pc": 937,
+      "official_dr4_alias": {"period_d": 91.03, "m2_msun": 2.64, "chi2": 60.6},
+      "true_long_period_solution": {"period_d": 2572, "m2_msun": 0.22, "chi2": 58.1}
+    }
+  ]
+}
