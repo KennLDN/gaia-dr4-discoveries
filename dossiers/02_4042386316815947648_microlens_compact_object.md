@@ -16,7 +16,7 @@
 - **Coordinates:** `RA = 269.14822°`, `Dec = −33.93964°` (`l = 356.886°, b = −4.564°`), `G = 18.970`, `BP − RP = 1.710`.
 - **Photometric Microlens (`gaiadr4.vari_microlensing`):**
   - Einstein crossing time: **`t_E = 236.85 ± 7.49 d`** (`t_max = 2165.42` = Dec 2015, peak `+1.59 mag`).
-  - Blending fraction: **`f_s,G = 1.000 ± 0.057` (100% dark lens!)**. A single main-sequence star of `2.07 M☉` at `~1.8 kpc` would outshine the `G = 18.97` background source by several magnitudes even with bulge extinction, and is strongly excluded.
+  - Blending fraction: **`f_s,G = 1.000 ± 0.057`** (consistent with an unblended / dark lens). A single main-sequence star of `2.07 M☉` at `~1.8 kpc` would outshine the `G = 18.97` background source by several magnitudes even with bulge extinction, and is strongly excluded.
   - Microlensing parallax: `π_E,N = −0.154 ± 0.047`, `π_E,E = +0.052 ± 0.029` → **`π_E = 0.162 ± 0.045` (`3.6σ`, `χ²/ν = 0.27`)**.
 - **Astrometric Deflection & Lens Mass:**
   - Einstein angular radius: **`θ_E = 2.732 ± 0.725 mas` (`3.8σ`, `χ²/ν = 3.00`)**.

@@ -1,15 +1,12 @@
-# Dossier 03: `Gaia DR4 5242110217315765248` (`5XMM J105107.9-610336`)
+# Dossier 03 (Archived Check): `Gaia DR4 5242110217315765248` (`5XMM J105107.9-610336`)
 
-**11σ Matched-Filter Edge-On Astrometric Orbit Extracted from Raw Gaia DR4 Transits → `1.06–1.27 M☉` Optically Faint Companion in an X-Ray Giant Binary**
+**Catalogued VSX RS CVn Active Giant Binary with Official Gaia DR4 `SB1` and `Orbital` Astrometric Solutions**
 
 ![Diagnostic Figure 3](../figures/fig3_matched_filter_5242110217315765248.png)
 
-## Key Parameters
-- **Coordinates:** `RA = 162.78338°`, `Dec = −61.06030°` (`l = 288.893°, b = −1.511°`), `ϖ = 0.5751 ± 0.0058 mas` (`d = 1.739 kpc`), `G = 12.727`, `BP − RP = 1.641`, `J = 10.588, H = 9.925, K = 9.763, W1 = 9.697` (clean stellar photosphere, zero IR excess).
-- **Literature Check:** **0 hits** (mislabeled `Star` in 5XMM).
-- **Published DR4 Solution:** `SB1` spectroscopic orbit only (`P = 36.5208 d`, `K₁ = 36.3 km/s`, `e = 0.000`, `f(M) = 0.181 M☉`); no published astrometric orbit or `nss_masses` entry because `a₀ = 0.073 mas` fell below blind astrometric thresholds.
-- **Matched-Filter Raw Astrometry Extraction (`N = 91` transits):**
-  - Locking the astrometric orbit to the exact `SB1` ephemeris reduces `χ²` from `204.1 → 68.1` (**`Δχ² = +135.9`**, 11σ, `χ²/ν = 0.83` for 82 dof); independent blind astrometric search also recovers `P = 36.5 d`.
-  - Extracted inclination: **`i = 82.1°–82.3°`** (edge-on!).
-  - **Flux Ratio & Caveat:** **`a₀ = 0.0731 mas [0.0672, 0.0799]`** matches **`a₁ sin i = 0.0703 mas`** within 4% (`fluxratio ≲ 0.1` at 1σ), yielding **`M₂ = 1.06–1.27 M☉`**. Note: because the visible primary is a luminous giant (`G = 12.73` at `1.74 kpc`), an ordinary `~1.1 M☉` main-sequence F/G star would contribute only a few percent of the optical light and also fit within ~1σ; thus the companion could be either a **heavy WD/NS** or a **normal MS star in an active RS CVn giant binary**.
-- **X-Rays & Photometry:** Bright, variable XMM source (`ML = 1575.8`, intra-observation `var = 6.7`, **`L_X = 2.66 × 10³¹ erg/s`**) with synchronous `0.358 mag` modulation at `P = 36.52 d` (`BP > G > RP`).
+## Prior-Work & Referee Audit Summary
+- **VSX Classification:** Already catalogued as an **`RS` (RS CVn)** active binary, spectral type `K`.
+- **Official Gaia DR4 NSS Solutions (`data/gaia_dr4/nss_rows.csv`):**
+  - **`SB1`:** `P = 36.5155 ± 0.0146 d`, `K₁ = 37.85 ± 1.24 km/s`, `e = 0.056 ± 0.035`, `γ = −22.73 ± 0.91 km/s`, `f(M) = 0.204 M☉` (`significance = 30.5`).
+  - **`Orbital` (astrometric):** `P = 36.576 ± 0.053 d`, `e = 0.449 ± 0.231`, `i = 80.8 ± 5.6°`, `a₀ = 0.0785 ± 0.0109 mas` (`significance = 7.2`).
+- **Interpretation:** Our circular matched-filter check (`K₁ = 36.3 km/s`, `Δχ² = +136.0` for 4 extra dof, `a₀ = 0.0731 mas`, `i = 82.4°`) simply recovers the official DR4 astrometric orbit (`M₂ ≈ 1.06–1.27 M☉`). Because the primary is a luminous K giant (`G = 12.73` at `1.74 kpc`), an ordinary `~1.1 M☉` main-sequence star fits the photocenter within `~1σ`, and both `L_X = 2.66 × 10³¹ erg/s` and the `0.36 mag` rotational/spot modulation match a standard active RS CVn giant binary. There is no dynamical evidence requiring a compact companion.

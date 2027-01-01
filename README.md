@@ -1,53 +1,57 @@
-# Gaia DR4 Multi-Messenger Archival Analysis (January 2027)
+# Gaia DR4 Multi-Archive Analysis: `Gaia21cet` (`2067758820083073280`) & Archival Checks
 
 [![Archives](https://img.shields.io/badge/Archives-Gaia%20DR4%20%C3%97%20Chandra%20%C3%97%20XMM%20%C3%97%20ZTF%20%C3%97%20NEOWISE-1f6feb)]()
-[![Reproducible](https://img.shields.io/badge/Data%20%26%20Code-100%25%20Self--Contained-238636)]()
 
-Curated raw data, reproducible verification scripts, and diagnostic figures from an independent cross-archive search of **ESA Gaia DR4** raw epoch astrometry, photometry, RVS, and microlensing products against **Chandra CSC 2.1**, **XMM-Newton 5XMM-DR15**, **Palomar ZTF**, **2MASS**, **AllWISE**, and **NEOWISE-R**.
+Curated raw archival data, verification scripts, and diagnostic figures centered on **`Gaia21cet` (`Gaia DR4 2067758820083073280` = `[WDG2023] 4845` = `Guarcello+13 #33377`)**, plus six archived exploratory Gaia DR4 checks (targets #2–#7) retained transparently with full prior-work attributions.
 
-> **Prior-Work & Attribution Note (Jan 1, 2027):** Gaia DR4 was released on December 2, 2026 and has been actively mined across Zenodo and GitHub. Prior public notes, alerts, and datasets for each target are explicitly credited below and in the individual dossiers. As of January 1, 2027, the **novel multi-messenger additions** here appear to be: (1) the **`39σ` strictly out-of-eclipse Gaia DR4 astrometric orbit and Chandra/XMM hard X-ray periastron match** for `Gaia DR4 2067758820083073280` (`Gaia21cet`), and (2) the **three X-ray-matched binaries** `5242110217315765248`, `4077423736486539392`, and `4066485038877544832`.
+---
+
+## Lead Result: `Gaia21cet` (`Gaia DR4 2067758820083073280`)
+
+![Gaia21cet Multi-Archive Diagnostic](figures/fig1_crown_jewel_2067758820083073280.png)
+
+### What Is Prior Work vs. What Appears New
+- **Prior catalogues & public notes:**
+  - **Chandra Cygnus OB2 Legacy Survey & disk catalogues:** `CXOCOB2 J203319.29+405751.4` / `[WDG2023] 4845` (Wright et al. 2023, ApJS 269, 7; 208 net counts, median energy `2.36 keV`, `F_full = 3.7 × 10⁻¹⁴ erg s⁻¹ cm⁻²`), flat-spectrum disk star `#33377` (`α = −0.287`, Guarcello et al. 2013, ApJ 773, 135; Guarcello et al. 2023, ApJS 269, 9, `A_V = 14.5` NICER; Kashyap et al. 2023, ApJS 269, 10, classified `"member"`, though `pFore = 1.00, pMemb = 0.00`).
+  - **Optical alerts & variability catalogues:** Gaia Science Alert `Gaia21cet` / `AT 2021lfn` (2021-04-04; VSX `YSO`, no period), ATLAS (`dubious`, `1469 d`, Heinze et al. 2018), ZTF (`ZTFJ203319.29+405751.1`, Chen et al. 2020, pre-Eclipse 2 alias), Frostbyrne (2026, Zenodo `10.5281/zenodo.24943347`), and Naman Dhakad (`github.com/namandhakad712/nihan-dipper-lab`, Dec 2026, independently listing three recurring dips at `P ≈ 1,234–1,281 d`, NEOWISE variations, and SPHEREx `1514 K` dust as a known-YSO benchmark).
+  - **Official Gaia DR4 astrometric orbit (`gaiadr4.nss_two_body_orbit`):** `Orbital` solution with **`P = 1211.0 ± 12.2 d`**, **`e = 0.280 ± 0.051`**, **`i = 36.3 ± 4.2°`**, **`a₀ = 0.765 ± 0.030 mas`**, `ω = 75.0 ± 12.1°`, `Ω = 42.1 ± 7.4°`, `Tp = MJD 58091.4 ± 36.7`, `significance = 25.7`, `gof = 4.26`; `nss_masses`: `m₁ = 1.14 (0.92–1.56) M☉`, `m₂ = 0.83–3.26 M☉`, `fluxratio = 0–0.66`; `gaia_source` mean RV `+8.98 ± 4.68 km/s` (47 transits).
+- **What appears new here:**
+  1. **Connecting the official Gaia DR4 astrometric binary (`P = 1211 ± 12 d`) to the recurring dust eclipses (`P_ecl ≈ 1,257 d`)** — showing that all three deepening optical eclipses (`+1.06 G` in 2017–18, `+2.51 r` in 2020–21, `+2.73 r / ~3.0 g` in 2024–25) recur on the orbital period and fall within **`~0.1` in phase of DR4 periastron** (`−0.072, −0.079, +0.017`), accompanied by three coincident NEOWISE-R mid-IR brightenings (`0.4–1.0 mag`, plus a declining first visit in 2014; note `W1 < 8 / W2 < 7` approaches NEOWISE saturation).
+  2. **Out-of-eclipse astrometric robustness check:** Removing all 18 in-eclipse transits (`N = 73` remaining, where Gaia `G` is flat with `IQR = 0.017 mag`, ruling out direct-light variability-induced motion) preserves the orbit strongly (`χ²: 1703.0 → 170.4`, `Δχ² = 1532.6` for 7 extra parameters, `F(7, 61) = 78.4`, `P = 1170.5 d`, `e = 0.319`, `a₀ = 0.707 mas`, `i = 38.3°`, `f(M) = 0.174 M☉`; fixing `P = 1257 d` gives `χ² = 206.1`).
+  3. **UXor-like reddening & geometric constraint:** Nightly ZTF `g, r` pairs follow ISM-like reddening at shallow depth (`Δ(g−r)/Δr = +0.33` for `Δr < 0.8`), flattening to `+0.20` (`0.8–2.0`) and `+0.08` (`> 2.0`) — classic UXor scattered-light blueing rather than purely grey absorption. Meanwhile, the intermediate orbital inclination **`i = 36.3 ± 4.2°`** rules out a simple small edge-on companion disk crossing the line of sight, pointing instead to a warped/puffed inner or circumbinary dust structure (either a Cygnus OB2 PMS binary, a post-AGB/post-RGB RVb circumbinary-disc binary, or a dusty D-type symbiotic).
+  4. **Actionable Eclipse #4 window:** Late 2027 – late 2028 (centroid **`MJD ~61771 ± 75`**, ~Jan 2028).
+
+Full details: [Dossier 01](dossiers/01_2067758820083073280_cygnus_disk_eclipser.md).
+
+---
+
+## Master Target Summary (Lead Result + Archived Exploratory Checks)
+
+Machine-readable tables: [`targets_summary.csv`](targets_summary.csv) · [`targets_summary.json`](targets_summary.json)
+
+| # | Status | Gaia DR4 `source_id` | Cross-IDs | RA, Dec (deg) | $G$ | Summary & Prior-Work Attribution | Dossier |
+|---|---|---|---|---|---|---|---|
+| **1** | **Lead** | **`2067758820083073280`** | `Gaia21cet` / `AT 2021lfn`<br>`[WDG2023] 4845` / `G13 #33377`<br>`5XMM J203319.4+405749` | `308.33041, +40.96420` | 15.03 | **DR4 NSS `1211 ± 12 d` astrometric binary (`i = 36.3°`, OOE `Δχ² = 1533`) linked to 3 deepening UXor-like dust eclipses (`+1.1 → +2.5 → ~3.0 mag`) within `~0.1` of periastron + 3 coincident NEOWISE brightenings.** *Prior work: Wright+23, Guarcello+13/23, Kashyap+23, Gaia21cet, Frostbyrne 2026, Dhakad 2026 (dips/IR).* **Next eclipse: late 2027–late 2028 (`MJD 61771 ± 75`).** | [Dossier 01](dossiers/01_2067758820083073280_cygnus_disk_eclipser.md) |
+| **2** | Archived | `4042386316815947648` | `OGLE-2015-BLG-0142` | `269.14822, -33.93964` | 18.97 | **Independent raw-transit check of `OGLE-2015-BLG-0142`** (`t_E = 236.9 d`, `f_s,G = 1.00 ± 0.06`, `θ_E = 2.73 ± 0.73 mas`). *Prior work: OGLE-IV (2015); Dec 2026 Zenodo notes by A. Paliwal, N. Andrews et al., S. Russell, and A. Ghavami (using OGLE `π_E ≈ 0.058` → `M_L ≈ 5.8 M☉`, vs `2.07 ± 0.80 M☉` from Gaia `π_E = 0.162`).* | [Dossier 02](dossiers/02_4042386316815947648_microlens_compact_object.md) |
+| **3** | Archived | `5242110217315765248` | VSX `RS` (SpT K)<br>`5XMM J105107.9-610336` | `162.78338, -61.06030` | 12.73 | **Catalogued VSX RS CVn active giant binary** with both official DR4 `SB1` (`P = 36.5155 d`, `K₁ = 37.85 km/s`, `e = 0.056`) and DR4 `Orbital` (`P = 36.576 d`, `a₀ = 0.0785 mas`, `i = 80.8°`, `sig = 7.2`) solutions; no dynamical evidence requiring a compact companion. | [Dossier 03](dossiers/03_5242110217315765248_matched_filter_xray_binary.md) |
+| **4** | Archived | `4077423736486539392` | VSX `RS` (SpT G)<br>`5XMM J182856.8-233843` | `277.23686, -23.64553` | 14.70 | **Catalogued VSX RS CVn active binary** (ATLAS `11.55 d`; DR4 `nss_multiplicity` resolved pair). A single sinusoid at `11.568 d` matches the doubled `23.136 d` model (`rms = 0.0289` vs `0.0283`), so no ellipsoidal compact-companion claim is supported. | [Dossier 04](dossiers/04_4077423736486539392_ellipsoidal_xray_binary.md) |
+| **5** | Archived | `4066485038877544832` | `OGLE-BLG-ECL-334744`<br>`5XMM/2CXO J180918.2-233438` | `272.32571, -23.57717` | 16.01 | **Catalogued OGLE eclipsing binary** (`P = 4.473183 d`, ATLAS `4.472 d`). A single sinusoid at `4.471 d` matches the doubled `8.942 d` model (`rms = 0.0254` vs `0.0237`); no dynamical evidence for a compact companion. | [Dossier 05](dossiers/05_4066485038877544832_chandra_xmm_ellipsoidal.md) |
+| **6** | Archived | `4189125046835748352` | — | `299.93727, -12.19628` | 15.35 | **Independent periodogram check of metal-poor halo (`[M/H] = −1.72`) candidate** (`P = 889 d`, `M₂ ≈ 2.46 M☉`, `Δχ² > 920`). *Prior work: Dec 2026 Zenodo notes by G. Kumar (Dec 10), W. Taubenheim (Dec 11), and A. Zarco (Dec 29).* | [Dossier 06](dossiers/06_4189125046835748352_halo_mass_gap.md) |
+| **7** | Archived | `1435385118365916672` | — | `268.14134, +60.62189` | 15.14 | **Independent alias check of official DR4 `91 d` orbit:** `P ≈ 2,000–3,500 d` M-dwarf solutions tie/slightly beat `91 d` (`χ² = 58.1` vs `60.6`). *Prior work: N. Andrews et al. (Zenodo, Dec 8) and GitHub scan-law alias refutation (Dec 29).* | [Dossier 07](dossiers/07_1435385118365916672_debunked_dr4_alias.md) |
 
 ![Summary Contact Sheet](figures/contact_sheet.png)
 
 ---
 
-## Master Target Summary
+## Running the Scripts Locally
 
-Machine-readable catalogs ready for TOPCAT / Aladin / Python: [`targets_summary.csv`](targets_summary.csv) · [`targets_summary.json`](targets_summary.json)
-
-| # | Gaia DR4 `source_id` | X-Ray Counterpart | RA, Dec (ICRS deg) | $G$ | Dist (pc) | Key Findings & Prior Public Work | Dossier |
-|---|---|---|---|---|---|---|---|
-| **1** | **`2067758820083073280`**<br>*(Gaia21cet / AT 2021lfn)* | `2CXO J203319.2+405751`<br>`5XMM J203319.4+405749` | `308.33041, +40.96420` | 15.03 | 1,750 | **3.4-yr astrometric binary (`39σ` strictly out-of-eclipse) + Chandra/XMM periastron hard X-ray bright state (`L_X ≈ 1.0×10³² erg/s`),** paired with 3 giant optical eclipses (+3.17 mag / 94% blocked), 4 anti-correlated NEOWISE IR surges, and a 75 $L_\odot$ dust disk. *Prior work: unfollowed 2021 Gaia alert (`Gaia21cet`, unperiodic VSX YSO); repeating dips & IR changes also independently listed by Naman Dhakad (`namandhakad712/nihan-dipper-lab`). Astrometric orbit & X-ray match appear new.* **Next eclipse + X-ray window late 2027–2028.** | [Dossier 01](dossiers/01_2067758820083073280_cygnus_disk_eclipser.md) |
-| **2** | **`4042386316815947648`**<br>*(OGLE-2015-BLG-0142)* | — | `269.14822, -33.93964` | 18.97 | ~1,800 ($d_L$) | **Independent check of OGLE-2015-BLG-0142 (`t_E = 236.9 d`, `f_s = 1.00`, `θ_E = 2.73 ± 0.73 mas`).** *Already publicly reported as an isolated compact-object / BH candidate in Dec 2026 Zenodo notes by A. Paliwal (Dec 3), N. Andrews et al. (Dec 8), S. Russell (Dec 11), and A. Ghavami (Dec 13, using OGLE `π_E ≈ 0.058` → `M_L ≈ 5.8 M☉`, vs `2.07 ± 0.80 M☉` from Gaia `π_E = 0.162`).* | [Dossier 02](dossiers/02_4042386316815947648_microlens_compact_object.md) |
-| **3** | **`5242110217315765248`** | `5XMM J105107.9-610336` | `162.78338, -61.06030` | 12.73 | 1,739 | **11σ matched-filter edge-on astrometric orbit (`Δχ² = +135.9`, `i = 82.3°`, `a₀ = 0.073 mas ≈ a₁ sin i = 0.070 mas`)** extracted from raw DR4 astrometry locked to `36.52 d` `SB1` → **`1.06–1.27 M☉` companion** (WD/NS or ordinary MS star in active giant binary) with XMM `L_X = 2.66 × 10³¹ erg/s`. *No prior web/Zenodo/GitHub hits found.* | [Dossier 03](dossiers/03_5242110217315765248_matched_filter_xray_binary.md) |
-| **4** | **`4077423736486539392`** | `5XMM J182856.8-233843` | `277.23686, -23.64553` | 14.70 | 1,643 | **10.9-yr phase-coherent `23.136 d` ellipsoidal binary** (`A₂ = 0.094–0.113`, `Δmin = +0.046` L1 gravity darkening) + **solid XMM detection (`ML = 329`, `L_X = 1.7 × 10³¹ erg/s`, suggestive ~2σ high state)**. High-priority RV target. *No prior web/Zenodo/GitHub hits found.* | [Dossier 04](dossiers/04_4077423736486539392_ellipsoidal_xray_binary.md) |
-| **5** | **`4066485038877544832`** | `5XMM J180918.2-233438`<br>`2CXO J180918.2-233437` | `272.32571, -23.57717` | 16.01 | 1,514 | **Dual Chandra (`0.54″`, `var_flag=T`) + XMM hard variable `8.942 d` ellipsoidal binary** (`A₂(BP)=0.107, A₂(G)=0.093, A₂(RP)=0.061`, `L_X = 8.1 × 10³⁰ erg/s`). *No prior web/Zenodo/GitHub hits found.* | [Dossier 05](dossiers/05_4066485038877544832_chandra_xmm_ellipsoidal.md) |
-| **6** | **`4189125046835748352`** | — | `299.93727, -12.19628` | 15.35 | 2,424 | **Independent check of metal-poor halo (`[M/H] = −1.72`) mass-gap candidate (`P = 889 d`, `M₂ = 2.46 M☉`, `Δχ² > 920`).** *Already publicly reported in Dec 2026 Zenodo notes by G. Kumar (Dec 10), W. Taubenheim (Dec 11), and A. Zarco (Dec 29). Requires RVs to exclude an inner MS pair.* | [Dossier 06](dossiers/06_4189125046835748352_halo_mass_gap.md) |
-| **7** | **`1435385118365916672`** | — | `268.14134, +60.62189` | 15.14 | 937 | **Independent check of non-unique official Gaia DR4 "Mass-Gap BH" (`91 d, 2.64 M☉`):** `P ~ 2,000–3,500 d` M-dwarf solutions (`M₂ ≈ 0.22 M☉`) tie/slightly beat the official fit (`χ² = 58.1` vs `60.6`) via NEP scan-precession aliasing. *Previously discussed by N. Andrews et al. (Zenodo, Dec 8) and refuted as a scan-law alias on GitHub (Dec 29).* | [Dossier 07](dossiers/07_1435385118365916672_debunked_dr4_alias.md) |
-
----
-
-## Featured Highlight: `Gaia DR4 2067758820083073280` (Five-Facility Periastron Dust-Wall / X-Ray Engine)
-
-![Crown Jewel 2067758820083073280](figures/fig1_crown_jewel_2067758820083073280.png)
-
-- **Three consecutive deep optical eclipses across an 11-year Gaia+ZTF baseline (2014–2025)** (Gaia DR4 2017–18 `+1.07 mag`; ZTF 2020–21 `+2.52 mag`; ZTF 2024–25 **`+3.17 mag` / 94% blocked**, across 3,556 ZTF `g/r` epochs) with zero-intercept reddening `Δ(g−r)/Δr = +0.16` (`N = 206` nightly pairs; free-intercept slope `+0.09` with scattered-light flattening at `Δr > 2.5`—well below diffuse ISM `+0.42`, demonstrating micron-sized dust grain growth).
-- **Four consecutive NEOWISE-R mid-IR surges (`411` exposures, 2014–2024):** `W1 (3.4 μm)` and `W2 (4.6 μm)` **brighten by +0.5 to +1.0 mag (up to 2.5× brighter in thermal dust emission!)** across Cycles 0–3—coinciding with the 2014 XMM bright state in Cycle 0 and anti-correlated with the optical eclipses in Cycles 1–3, directly tracing periastron dust-wall puff-up / hot dust heating (`~1000 K`)!
-- **39σ strictly out-of-eclipse astrometric orbit** (`N = 73`, `χ²: 1703 → 170`, `P = 1171–1212 d`, `e = 0.30–0.32`, `a₀ = 1.21–1.27 AU`): All eclipses land right at **periastron (`φ = 0.018`) and conjunction (`u = 86.4°`)**.
-- **Periastron hard X-ray bright state (`L_X ≈ 1.03 × 10³² erg/s`):** Caught serendipitously by XMM-Newton (`obs 0656580701`, `2014-06-25`, `ML = 44.8`, in the field of Cygnus X-3, with 2–4.5 keV jumping `4.8σ` above three 2004 non-detections at `ML ≲ 1`) right on top of Cycle 0 periastron, backed by a `0.09″` Chandra CSC 2.1 detection (`86%` hard 2–7 keV, `var_inter_hard_flag = T`).
-- **Actionable Forecast:** **Cycle 4 eclipse + IR surge + possible X-ray window opens late 2027 – late 2028 (peak ~Jan 2028, MJD ~61771 ± 45).** A single optical/NIR spectrum immediately separates a **Cygnus OB2 intermediate-mass PMS eccentric disk-eclipser (`KH 15D`/`V773 Tau` analog with a direct astrometric orbit)** from a **dusty D-type symbiotic hard-X-ray compact binary**.
-
----
-
-## Reproducing All Results Locally
-
-All raw Gaia DR4 epoch CSVs, Palomar ZTF light curves, NEOWISE-R exposures, and XMM 5XMM-DR15 detections for the 7 targets are included under `data/` (~2.8 MB total).
+Raw Gaia DR4 epoch CSVs, DR4 NSS rows (`nss_rows.csv`, `nss_masses.csv`), Palomar ZTF light curves, NEOWISE-R exposures, and XMM/Chandra records are included under `data/` (~2.9 MB).
 
 ```bash
-# Reproduce every astrometric orbit, OOE check, GR microlensing sign-flip, matched-filter orbit, and alias test (NumPy only):
+# Run astrometric, eclipse, UXor reddening, NEOWISE, X-ray, and harmonic checks (Python 3 + NumPy):
 python3 scripts/reproduce_analysis.py
 
-# Regenerate Figures 1 and 4 (requires matplotlib + numpy):
+# Regenerate all 6 diagnostic figures (Fig 1 - Fig 6; requires matplotlib + numpy):
 python3 scripts/generate_figures.py
 ```
 
@@ -56,21 +60,21 @@ python3 scripts/generate_figures.py
 ## Repository Structure
 
 ```
-├── README.md                  # This overview
-├── targets_summary.csv        # TOPCAT / Aladin / Python ready master table
-├── targets_summary.json       # Full structured parameter dictionary
-├── dossiers/                  # Per-target concise technical dossiers (01–07)
-├── figures/                   # High-resolution diagnostic PNGs + 3x2 contact sheet
+├── README.md                  # Overview & prior-work attributions
+├── targets_summary.csv        # Machine-readable summary table
+├── targets_summary.json       # Structured parameter dictionary
+├── dossiers/                  # Per-target dossiers (01 lead; 02-07 archived checks)
+├── figures/                   # Diagnostic PNGs (fig1-fig6 + 3x2 contact sheet)
 ├── data/
-│   ├── gaia_dr4/              # Raw ESA Gaia DR4 EPOCH_ASTROMETRY, EPOCH_PHOTOMETRY, EPOCH_PARAMETERS_RVS_SINGLE
+│   ├── gaia_dr4/              # Raw Gaia DR4 EPOCH_*, nss_rows.csv, nss_masses.csv
 │   ├── ztf/                   # Raw NASA/IPAC Palomar ZTF light curves
 │   ├── neowise_2067758820083073280.json
-│   ├── xray_2067758820083073280.json  # Raw XMM 5XMM-DR15 (all 4 obs + dates) & Chandra CSC 2.1 records
+│   ├── xray_2067758820083073280.json  # Raw XMM 5XMM-DR15 (4 obs + dates) & Chandra CSC 2.1 (master + 4 per-obs)
 │   └── xmm_5xmm_epochs.json
 └── scripts/
-    ├── reproduce_analysis.py  # Self-contained NumPy verification script
-    └── generate_figures.py    # Publication figure renderer
+    ├── reproduce_analysis.py  # NumPy verification script
+    └── generate_figures.py    # Renders all 6 figures (fig1 - fig6)
 ```
 
 ## Contact
-Independent archival multi-messenger analysis by **Kenn** (`matt@kenn.pro`). Feel free to open an issue or email directly for any additional raw exports or follow-up coordination.
+Independent archival analysis by **Kenn** (`matt@kenn.pro`).
